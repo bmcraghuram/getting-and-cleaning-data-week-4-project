@@ -1,18 +1,24 @@
-# Getting and Cleaning Data Week 4 Project
-Repo for Coursera's "Getting and Cleaning Data" Week 4 project.
-Contains R code, codebook, and tidy data set for the assignment.
+# Human activity recognition — tidy-data exercise
 
-## Files:
-CodeBook.md describes the how to use all this, variables, the data, and any transformations or work that was performed to clean up the data.
+**Historical coursework/reference | R data preparation**
 
-run_analysis.R contains all the code to perform the analyses described in the 5 steps. They can be launched in RStudio by just importing the file. Here are the five steps:
+## Objective
+Transform the UCI Human Activity Recognition smartphone measurements into a subject-by-activity summary table for a course exercise.
 
-1. Merges the training and the test sets to create one data set.
-2. Extracts only the measurements on the mean and standard deviation for each measurement.
-3. Uses descriptive activity names to name the activities in the data set
-4. Appropriately labels the data set with descriptive variable names.
-5. From the data set in step 4, creates a second, independent tidy data set with the average of each variable for each activity and each subject.
+## Files
+- [run_analysis.R](run_analysis.R) — archived R transformation script.
+- [CodeBook.md](CodeBook.md) — variable descriptions and transformations.
+- [tidySet.txt](tidySet.txt) — archived output.
 
-tidyData.txt is the output of the final step
+## Workflow
+1. Download and extract the course UCI HAR archive.
+2. Read training/test measurements, labels and subject identifiers.
+3. Bind records and select mean/standard-deviation measurements.
+4. Join the activity label dictionary and name columns.
+5. Aggregate by subject and activity; write `tidySet.txt`.
 
+## Reproduction
+Install R and the `plyr` package. From the repository root, run `source("run_analysis.R")` in R. The script downloads an older course URL, which may need an authorized replacement. Check the archived output before rerunning because the script writes to the same filename.
 
+## Attribution and limitations
+The script explicitly identifies [wdluft/getting-and-cleaning-data-week-4-project](https://github.com/wdluft/getting-and-cleaning-data-week-4-project) as copied source material and states that it is not a new submission. It is retained as a learning reference, **not an original implementation or independent research contribution**. Column selection, aggregation behavior and present-day execution have not been independently verified. Combining the training/test sets is appropriate only for this descriptive exercise, not for evaluating a predictive model.
